@@ -125,3 +125,5 @@ footer a { color: #fff; }
   .nav img { height: 38px; }
   .hero-btns .btn { width: 100%; }
 }
+.hero .kicker { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+.hero h1, .hero .lead { text-shadow: 0 2px 18px rgba(0,0,0,.35); }
