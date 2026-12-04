@@ -92,6 +92,36 @@
     if (++tries < 150) setTimeout(poll, 200);
   })();
 
+  // ---- Wohnungsliste nach Sternen sortieren (5 Sterne zuerst) ----
+  // Das Modul liefert je Wohnung ein Paar: .hausdetail-kategorie-grid + .mywintop-zimmer-details.
+  // Wir sortieren die Paare absteigend nach Sternen, innerhalb gleicher Sterne bleibt die Original-Reihenfolge.
+  function starsOf(el) { var h = el.querySelector('h3') || el; var m = h.textContent.match(/(\d)\s*Sterne/); return m ? +m[1] : 0; }
+  function sortList() {
+    var z = document.getElementById('ggvzzimmerbereich');
+    if (!z) return;
+    var kids = Array.prototype.slice.call(z.children), pairs = [];
+    for (var i = 0; i < kids.length; i++) {
+      if (!kids[i].classList.contains('hausdetail-kategorie-grid')) continue;
+      var p = [kids[i]];
+      if (kids[i + 1] && kids[i + 1].classList.contains('mywintop-zimmer-details')) { p.push(kids[i + 1]); i++; }
+      pairs.push({ p: p, s: starsOf(p[0]), o: pairs.length });
+    }
+    var sorted = pairs.slice().sort(function (a, b) { return b.s - a.s || a.o - b.o; });
+    var already = sorted.every(function (x, i) { return x === pairs[i]; });
+    if (already) return;
+    sorted.forEach(function (x) { x.p.forEach(function (e) { z.appendChild(e); }); });
+  }
+  var sortTimer;
+  function watchList() {
+    var root = document.getElementById('mywintop-ausgabe-basis');
+    if (!root || !window.MutationObserver) return;
+    new MutationObserver(function () { clearTimeout(sortTimer); sortTimer = setTimeout(sortList, 120); })
+      .observe(root, { childList: true, subtree: true });
+    sortList();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchList);
+  else watchList();
+
   // Das Modul bestätigt eine erfolgreiche Anfrage per alert("vielen Dank für ihre Anfrage").
   // Wir fangen genau diese Meldung ab, zählen sie als Lead und zeigen einen eigenen Dialog.
   var origAlert = window.alert;
