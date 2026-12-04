@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="DE-BY">
 <meta name="geo.placename" content="Viechtach">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=6">
 <link rel="icon" href="img/logo.jpg">
 <script type="application/ld+json">
 {
@@ -75,7 +75,7 @@
 }
 </script>
 </head>
-<body>
+<body data-page="home">
 
 <header>
   <div class="wrap nav" id="nav">
@@ -302,12 +302,13 @@
 <footer>
   <div class="wrap">
     <span>© Feriendorf Schwarzholz · Schwarzholzstr. 15 · 94234 Viechtach</span>
-    <span><a href="https://www.feriendorf-schwarzholz.de" target="_blank" rel="noopener">feriendorf-schwarzholz.de</a><a href="https://www.feriendorf-schwarzholz.de/impressum" target="_blank" rel="noopener">Impressum</a><a href="https://www.feriendorf-schwarzholz.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></span>
+    <span><a href="https://www.feriendorf-schwarzholz.de" target="_blank" rel="noopener">feriendorf-schwarzholz.de</a><a href="https://www.feriendorf-schwarzholz.de/impressum" target="_blank" rel="noopener">Impressum</a><a href="https://www.feriendorf-schwarzholz.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a><a href="#" onclick="return openConsent()">Cookie-Einstellungen</a></span>
   </div>
 </footer>
 
 <a class="call-bar" href="tel:+499942905030">Jetzt anrufen · 09942 / 905030</a>
 
 <script>if(location.search.includes("fehler=1")){var e=document.querySelector(".form-error");if(e)e.hidden=false;}</script>
+<script src="js/consent.js?v=1" defer></script>
 </body>
 </html>
